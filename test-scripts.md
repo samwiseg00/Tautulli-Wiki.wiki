@@ -28,7 +28,7 @@
 
 1. Set the arguments that should be passed to the script
 
-  <img width="375" alt="8" src="https://i.imgur.com/OkBKMR3.png">
+  	<img width="375" alt="8" src="https://i.imgur.com/OkBKMR3.png">
 
 1. Save. Voila all done!
 
