@@ -30,7 +30,7 @@
 
   	<img width="375" alt="8" src="https://i.imgur.com/OkBKMR3.png">
 
-1. Save. Voila all done!
+1. Save. Voila, all done!
 
 
 ### List of User Created Scripts
