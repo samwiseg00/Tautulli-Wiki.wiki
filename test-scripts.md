@@ -2,15 +2,15 @@
 
 1. Go to Settings > Notification Agents > Add new notification agent > Script. 
 	<p>
-  	<img width="100" alt="1" src="https://i.imgur.com/Z0LdmwF.png">
+  	<img width="150" alt="1" src="https://i.imgur.com/Z0LdmwF.png">
 	</p>
 	<p>
-  	<img width="175" alt="2" src="https://i.imgur.com/iHj7kBN.png">
+  	<img width="200" alt="2" src="https://i.imgur.com/iHj7kBN.png">
  	</p>
-	<img width="175" alt="3" src="https://i.imgur.com/4eK8P8I.png">
+	<img width="200" alt="3" src="https://i.imgur.com/4eK8P8I.png">
 	</p>
 	<p>
-  	<img width="300" alt="4" src="https://i.imgur.com/nHka1EM.png">
+  	<img width="340" alt="4" src="https://i.imgur.com/nHka1EM.png">
 	</p>
 	<p>
 
