@@ -16,19 +16,19 @@
 
 1. Set a "Script Folder" and a "Script File"
 
- 	<img width="375" src="https://i.imgur.com/pKPObA8.png">
+ 	<img width="420" src="https://i.imgur.com/pKPObA8.png">
   
 1. Select the triggers that will be used to run the script. (e.g. Playback Start, Playback Stop).
 
- 	<img width="375" src="https://i.imgur.com/JSqYyjX.png">
+ 	<img width="420" src="https://i.imgur.com/JSqYyjX.png">
   
 1. If you want to limit when the script runs, add [custom conditions](https://github.com/Tautulli/Tautulli-Wiki/wiki/Custom-Notification-Conditions) to the agent. 
 
- 	<img width="375" src="https://i.imgur.com/rXwP3ot.png">
+ 	<img width="420" src="https://i.imgur.com/rXwP3ot.png">
 
 1. Set the arguments that should be passed to the script
 
-  	<img width="375" src="https://i.imgur.com/OkBKMR3.png">
+  	<img width="420" src="https://i.imgur.com/OkBKMR3.png">
 
 1. Save. Voila, all done!
 
