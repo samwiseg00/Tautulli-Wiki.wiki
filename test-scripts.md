@@ -16,19 +16,19 @@
 
 1. Set a "Script Folder" and a "Script File"
 
-  <img width="340" alt="5" src="https://i.imgur.com/pKPObA8.png">
+ 	<img width="375" alt="5" src="https://i.imgur.com/pKPObA8.png">
   
 1. Select the triggers that will be used to run the script. (e.g. Playback Start, Playback Stop).
 
-  <img width="340" alt="6" src="https://i.imgur.com/JSqYyjX.png">
+ 	<img width="375" alt="6" src="https://i.imgur.com/JSqYyjX.png">
   
 1. Add any custom conditions to _only allow certain notifications_. 
 
-  <img width="340" alt="7" src="https://i.imgur.com/rXwP3ot.png">
+ 	<img width="375" alt="7" src="https://i.imgur.com/rXwP3ot.png">
 
 1. Set the arguments that should be passed to the script
 
-  <img width="340" alt="8" src="https://i.imgur.com/OkBKMR3.png">
+  <img width="375" alt="8" src="https://i.imgur.com/OkBKMR3.png">
 
 1. Save. Voila all done!
 
