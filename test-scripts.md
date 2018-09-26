@@ -1,84 +1,209 @@
-### How to Use Custom Scripts
+# README for `kill_stream.py`
 
-1. Go to Settings > Notification Agents > Add new notification agent > Script. 
-	<p>
-  	<img width="150" alt="1" src="https://i.imgur.com/Z0LdmwF.png">
-	</p>
-	<p>
-  	<img width="200" src="https://i.imgur.com/iHj7kBN.png">
- 	</p>
-	<img width="200" src="https://i.imgur.com/4eK8P8I.png">
-	</p>
-	<p>
-  	<img width="340" src="https://i.imgur.com/nHka1EM.png">
-	</p>
-	<p>
+The main purpose of this script is to kill streams. This script is extremely versatile and can be used in many situations. This can be achieved by utilizing conditions. Visit the [Tautulli wiki](https://github.com/Tautulli/Tautulli-Wiki/wiki/Custom-Notification-Conditions) to get more information on custom conditions.
 
-1. Set a "Script Folder" and a "Script File"
+### Note:
+Killing streams is a Plex Pass only feature. So these scripts will **only** work for Plex Pass users.
 
- 	<img width="520" src="https://i.imgur.com/pKPObA8.png">
-  
-1. Select the triggers that will be used to run the script. (e.g. Playback Start, Playback Stop).
+## Examples:
 
- 	<img width="520" src="https://i.imgur.com/JSqYyjX.png">
-  
-1. If you want to limit when the script runs, add [custom conditions](https://github.com/Tautulli/Tautulli-Wiki/wiki/Custom-Notification-Conditions) to the agent. 
+### Kill transcodes
 
- 	<img width="520" src="https://i.imgur.com/rXwP3ot.png">
+Triggers: Playback Start  
+Conditions: \[ `Transcode Decision` | `is` | `transcode` \]
 
-1. Set the arguments that should be passed to the script
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage 'Transcoding streams are not allowed.'
+```
 
-  	<img width="520" src="https://i.imgur.com/OkBKMR3.png">
+### Kill non-local streams paused for a long time
 
-1. Save. Voila, all done!
+_The default values will kill anything paused for over 20 minutes, checking every 30 seconds._
 
+Script Timeout: 0 _**Important!**_  
+Triggers: Playback Paused  
+Conditions: \[ `Stream Local` | `is not` | `1` \]
 
-### List of User Created Scripts
+Arguments:
+```
+--jbop paused --sessionId {session_id} --killMessage 'Your stream was paused for over 20 minutes and has been automatically stopped for you.'
+```
 
-#### Tautulli Scripts:
+### Kill streams paused for a custom time
 
-| Description | Language | Author |
-| --- | --- | --- |
-| [Kill streams](https://github.com/blacktwin/JBOPS/blob/master/killstream/) | Python | [blacktwin](https://github.com/blacktwin) |
-| [Throttle nzb client](https://gist.github.com/Hellowlol/a5d0cab4bde185b38404) | Python | [Hellowlol](https://gist.github.com/Hellowlol) |
-| [Send an Email notification when a specific show is added to Plex](https://gist.github.com/JonnyWong16/2fbd4aeff11bc2452db3) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Send an Email notification to specific users when a show is added to Plex](https://github.com/blacktwin/JBOPS/blob/master/notify/notify_on_added.py) | Python | [blacktwin](https://github.com/blacktwin) |
-| [Send an Email notification to users when a new episode to their "favorite" show have been added to Plex](https://github.com/blacktwin/JBOPS/blob/master/notify/notify_user_favorites.py) | Python | [blacktwin](https://gist.github.com/blacktwin) |
-| [Send an IFTTT notification for a specific username](https://gist.github.com/JonnyWong16/6d3314287569f5a83422f6a8e30d61fd) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Send a Tautulli notification when the total number of streams exceeds a threshold](https://gist.github.com/JonnyWong16/1b1b02536e25002daf678946f513b950) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Send a Tautulli notification with the movie directors' IMDB page](https://gist.github.com/JonnyWong16/d508d8d5d1fcb336efc1a3d167eb7b1a) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Send a random Chuck Norris joke when a movie starring Chuck Norris is played](https://gist.github.com/JonnyWong16/6e3b07bbc99eeb15183ba86be5bdf9a7) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Send a Tautulli notification with geolocation data](https://gist.github.com/JonnyWong16/48d6362884b5edbf5e6d78859035183a) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Get notified when Plex disk usage exceeds a certain threshold](https://gist.github.com/JonnyWong16/f561f06a6266db66dad9) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Get notified on Telegram when a user is transcoding](https://gist.github.com/JonnyWong16/3591d1fee289daaafeb8) | Python | [pmow](https://gist.github.com/pmow)/[Hellowlol](https://gist.github.com/Hellowlol) |
-| [Get notified on Telegram when a user is transcoding](https://gist.github.com/JonnyWong16/e4919c24b8884026ec6d) | Bash | [pmow](https://gist.github.com/pmow) |
-| [Delete Tautulli history older than "X" days](https://gist.github.com/JonnyWong16/cb1b53e71b89d2159313) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Restart Plex](https://gist.github.com/Hellowlol/daaa7aa4c5f8bd54033895df5a5fb2d2) | bat | [Hellowlol](https://gist.github.com/Hellowlol) |
-| [Plex Docker Container Restart with Rancher](https://gist.github.com/JigSawFr/70d7f95f16f1f6f27528a18e183ee67c) | Bash | [JigSawFr](https://gist.github.com/JigSawFr) |
-| [Tautulli - Quiet hours and smart batching for Pushbullet notifications](https://gist.github.com/JimboMonkey1234/1c27897c3204c6b72a05fea64f0a9f02) | Python | [JimboMonkey1234](https://gist.github.com/JimboMonkey1234) |
-| [Generate map from user geolocation data](https://github.com/blacktwin/JBOPS/tree/master/maps) | Python | [blacktwin](https://gist.github.com/blacktwin) |
-| [Get notified when new IP address accesses Plex](https://github.com/blacktwin/JBOPS/blob/master/notify/notify_newip.py) | Python | [blacktwin](https://gist.github.com/blacktwin) |
-| [Run a SSH command using Python](https://gist.github.com/JonnyWong16/e140f546b09950829685f000b7cf98bc) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Send an email with what was added to Plex in the past week.](https://github.com/blacktwin/JBOPS/blob/master/notify/notify_added_custom.py) | Python | [Blacktwin](https://gist.github.com/Blacktwin) |
-| [Automatically add a label to recently added items](https://gist.github.com/JonnyWong16/4cfcf8ea50dab1b720b4d30e9a01835c) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Updates all metadata in the Tautulli database after moving Plex libraries](https://gist.github.com/JonnyWong16/f554f407832076919dc6864a78432db2) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Send recently added through native iOS push (OneSignal)](https://gist.github.com/LuisNunezC/64a3e677887c8ffb76e0f0de1c43311b) | Python | [LuisNunezC](https://github.com/LuisNunezC) |
-| [Notify Sonarr that a plexDVR recording has been added to the library](https://gist.github.com/metaMMA/4ecd6579476fce7e93b6c8a5271c12ae) | Bash | [metaMMA](https://github.com/metaMMA) |
+_This is an example of customizing the paused stream monitoring to check every 15 seconds, and kill any stream paused for over 5 minutes._
 
+Script Timeout: 0 _**Important!**_  
+Triggers: Playback Paused  
 
-#### Other Plex Scripts:
+Arguments:
+```
+--jbop paused --interval 15 --limit 300 --sessionId {session_id} --killMessage 'Your stream was paused for over 5 minutes and has been automatically stopped for you.'
+```
 
-| Description | Language | Author |
-| --- | --- | --- |
-| [Automatically share and unshare libraries for Plex users](https://gist.github.com/JonnyWong16/f8139216e2748cb367558070c1448636) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Execute a command when no Plex sessions are active](https://gist.github.com/JonnyWong16/bc50c882985cc495e629f41c12bc7590) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Create a Plex collection from a text file list of rating keys](https://gist.github.com/JonnyWong16/148b5a5dc39211bd6a871cb8f9df8c48) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Sync Plex playlists to shared users](https://gist.github.com/JonnyWong16/2607abf0e3431b6f133861bbe1bb694e) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Removes ALL collections from ALL movies](https://gist.github.com/JonnyWong16/34878448ab45dfffffa930f5cf8c252a) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Saves artist.jpg to the Artist folder.](https://gist.github.com/JonnyWong16/8ede4aabce105217a70cc2386ce673f7) | Python | [JonnyWong16](https://gist.github.com/JonnyWong16) |
-| [Randomly create haiku based on Plex libraries content.](https://github.com/blacktwin/JBOPS/blob/master/fun/plexapi_haiku.py) | Python | [Blacktwin](https://gist.github.com/Blacktwin) |
-| [Create a Plex Playlist with what was aired today in history.](https://github.com/blacktwin/JBOPS/blob/master/fun/aired_today_playlist.py) | Python | [Blacktwin](https://gist.github.com/Blacktwin) |
-| [Pull Movie and TV Show poster images from Plex.](https://github.com/blacktwin/JBOPS/blob/master/utility/plex_api_poster_pull.py) | Python | [Blacktwin](https://gist.github.com/Blacktwin) |
-| [Download theme songs from Plex TV Shows.](https://github.com/blacktwin/JBOPS/blob/master/utility/plex_theme_songs.py) | Python | [Blacktwin](https://gist.github.com/Blacktwin) |
-| [Delete shows that a list of users have watched.](https://github.com/blacktwin/JBOPS/blob/master/utility/delete_watched_TV.py) | Python | [Blacktwin](https://gist.github.com/Blacktwin) |
-| [Delete movies that a list of users have watched.](https://github.com/blacktwin/JBOPS/blob/master/utility/remove_watched_movies.py) | Python | [Blacktwin](https://gist.github.com/Blacktwin) |
+### Kill paused transcodes
+
+Triggers: Playback Paused  
+Conditions: \[ `Transcode Decision` | `is` | `transcode` \]
+
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage 'Paused streams are automatically stopped.'
+```
+
+### Limit User stream count, kill last stream
+
+Triggers: Playback Start  
+Conditions: \[ `User Streams` | `is greater than` | `3` \]
+
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage 'You are only allowed 3 streams.'
+```
+
+### IP Whitelist
+
+Triggers: Playback Start  
+Conditions: \[ `IP Address` | `is not` | `192.168.0.100 or 192.168.0.101` \]
+
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage '{ip_address} is not allowed to access {server_name}.'
+```
+
+### Kill by platform
+
+Triggers: Playback Start  
+Conditions: \[ `Platform` | `is` | `Roku or Android` \]
+
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage '{platform} is not allowed on {server_name}.'
+```
+
+### Kill transcode by library
+
+Triggers: Playback Start  
+Conditions:
+* \[ `Transcode Decision` | `is` | `transcode` \]
+* \[ `Library Name` | `is` | `4K Movies` \]
+
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage 'Transcoding streams are not allowed from the 4K Movies library.'
+```
+
+### Kill transcode by original resolution
+
+Triggers: Playback Start  
+Conditions:
+* \[ `Transcode Decision` | `is` | `transcode` \]
+* \[ `Video Resolution` | `is` | `1080 or 720`\]
+
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage 'Transcoding streams are not allowed for {stream_video_resolution}p streams.'
+```
+
+### Kill transcode by bitrate
+
+Triggers: Playback Start  
+Conditions:
+* \[ `Transcode Decision` | `is` | `transcode` \]
+* \[ `Bitrate` | `is greater than` | `4000` \]
+
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage 'Transcoding streams are not allowed from over 4 Mbps (Yours: {stream_bitrate}).'
+```
+
+### Kill by hours of the day
+
+_Kills any streams during 9 AM to 10 AM._
+
+Triggers: Playback Start  
+Conditions: \[ `Timestamp` | `begins with` | `09 or 10` \]  
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage '{server_name} is unavailable between 9 and 10 AM.'
+```
+
+### Kill non local streams
+
+Triggers: Playback Start  
+Conditions: \[ `Stream Local` | `is not` | `1` \]  
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --killMessage '{server_name} only allows local streams.'
+```
+
+### Kill transcodes and send a notification to agent 1
+
+Triggers: Playback Start  
+Conditions: \[ `Transcode Decision` | `is` | `transcode` \]
+
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id} --notify 1 --killMessage 'Transcoding streams are not allowed.'
+```
+
+### Kill transcodes using the default message
+
+Triggers: Playback Start  
+Conditions: \[ `Transcode Decision` | `is` | `transcode` \]
+
+Arguments:
+```
+--jbop stream --username {username} --sessionId {session_id}
+```
+
+### Kill all of a user's streams with notification
+
+Triggers: Playback Start  
+Conditions: \[ `Username` | `is` | `Bob` \]
+
+Arguments:
+```
+--jbop allStreams --userId {user_id} --notify 1 --killMessage 'Hey Bob, we need to talk!'
+```
+
+### Rich Notifications (Discord or Slack)
+The following can be added to any of the above examples.
+
+**Limitations:**
+* Due to [size](https://api.slack.com/docs/message-attachments#thumb_url) limitations by slack. A thumbnail may not appear with every notification when using `--posterUrl {poster_url}`.
+* `allStreams` will not have poster images in the notifications.
+
+**Required:**
+
+`--notify notifierID --richMessage discord`
+or
+`--richMessage slack`
+
+**_Note: The notifier must be a Webhook in Tautulli_**
+
+**Optional:**
+```
+--serverName {server_name} --plexUrl {plex_url} --posterUrl {poster_url} --richColor '#E5A00D'
+```
+
+<details>
+<summary>Webhook Setup</summary>
+  1. Settings ->  Notification Agents -> Add a new notification agent
+  1. For the **Webhook URL** enter 
+
+  <p>
+  <img width="420" src="https://i.imgur.com/9iQZsq4.png">
+  <img width="420" src="https://i.imgur.com/VvivqCX.png">
+  </p>
+</details>
+
+<p>
+<img width="420" src="https://i.imgur.com/9iQZsq4.png">
+<img width="420" src="https://i.imgur.com/VvivqCX.png">
+</p>
+
+### Debug
+
+Add `--debug` to enable debug logging.
