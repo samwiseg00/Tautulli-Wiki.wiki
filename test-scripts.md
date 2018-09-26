@@ -25,7 +25,7 @@ or
 
 **Optional:**
 
-```log
+```
 --serverName {server_name} --plexUrl {plex_url} --posterUrl {poster_url} --richColor '#E5A00D'
 \(Remove \)```
 
