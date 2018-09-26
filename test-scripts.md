@@ -26,7 +26,7 @@ or
 **Optional:**
 ```
 --serverName {server_name} --plexUrl {plex_url} --posterUrl {poster_url} --richColor '#E5A00D'
-```
+/```
 
 **Webhook Setup:**
 1. Settings ->  Notification Agents -> Add a new notification agent -> Webhook
