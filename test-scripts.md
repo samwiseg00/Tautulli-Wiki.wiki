@@ -1,3 +1,4 @@
+```
 ### Rich Notifications (Discord or Slack)
 The following can be added to any of the above examples.
 
@@ -43,3 +44,4 @@ Example: https://discordapp.com/api/webhooks/xxxxx/xxxxx
 ### Debug
 
 Add `--debug` to enable debug logging.
+```
