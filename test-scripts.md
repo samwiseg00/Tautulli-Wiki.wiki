@@ -21,18 +21,20 @@ Tautulli > Script Agent > Script > Tautulli > Webhook Agent > Discord/Slack
 or
 `--richMessage slack`
 
-**_Note: The notifier must be a Webhook in Tautulli_**
+**_Note: The notifierID must be a Webhook in Tautulli_**
 
 **Optional:**
-```
+
+```log
 --serverName {server_name} --plexUrl {plex_url} --posterUrl {poster_url} --richColor '#E5A00D'
-/```
+\(Remove \)```
 
 **Webhook Setup:**
 1. Settings ->  Notification Agents -> Add a new notification agent -> Webhook
-1. For the **Webhook URL** enter your slack or discord webhook URL.</br>
-Example: https://discordapp.com/api/webhooks/xxxxx/xxxxx  
-
+1. For the **Webhook URL** enter your slack or discord webhook URL. </br>
+Some examples:
+  * Discord: [Intro to Webhooks](https://support.discordapp.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
+  * Slack: [Incoming Webhooks](https://api.slack.com/incoming-webhooks)  
 1. **Webhook Method** - `POST`
 1. No triggers or any other configuration is needed. The script will pass the notifier the data to send to Discord/Slack.
 
@@ -44,4 +46,5 @@ Example: https://discordapp.com/api/webhooks/xxxxx/xxxxx
 ### Debug
 
 Add `--debug` to enable debug logging.
+
 ```
